@@ -1,0 +1,13 @@
+const loginForm = document.querySelector(".form")
+loginForm.addEventListener("submit", function (e) {
+  e.preventDefault()
+  if(localStorage.getItem('email') == e.target.children[0].value && localStorage.getItem('password') == e.target.children[1].value){
+    alert('Success')
+    loginForm.setAttribute('action','./home.html')
+    loginForm.submit()
+  }
+  else{
+    alert('Error, Please try again!')
+    loginForm.reset()
+  }
+})
